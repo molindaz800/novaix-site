@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#071119">
+<title>Oficina por casos · NOVAIX Ops Hub</title><meta name="description" content="Sigue un caso simulado de principio a fin. Revisa las pruebas y decide qué puede cambiar la oficina de NOVAIX."><link rel="canonical" href="https://novaix.es/oficina.html">
+<link rel="alternate" hreflang="es" href="https://novaix.es/oficina.html"><link rel="alternate" hreflang="en" href="https://novaix.es/en/office.html"><link rel="alternate" hreflang="x-default" href="https://novaix.es/oficina.html">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/office-assets/cases.css"><script defer src="/office-assets/office-home.js"></script><script defer src="/office-assets/cases.js"></script></head>
+<body data-case="payment" data-stage="start">
+<a class="skip" href="#main">Saltar al expediente</a>
+<header><div class="wrap bar"><a href="/" class="brand"><img src="/imagenes/texto.webp" width="146" height="27" alt="NOVAIX"></a><span class="slash" aria-hidden="true">/</span><span>Ops Hub</span><div class="grow"></div><a id="language" href="/en/office.html" hreflang="en" lang="en" aria-label="English version">EN</a></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<div class="live-head" id="team">
+  <div><h1 id="caseName" tabindex="-1">La oficina en directo</h1>
+    <p class="live-intro">Pulsa un robot para seguirlo y leer su tarea. Los demás siguen trabajando.</p>
+  </div>
+  <nav class="office-links" aria-label="Vista de la oficina"><a id="whole-office-link" href="#team" hidden>Solo oficina</a><a id="live-case-link" href="#library-title">Explorar los seis casos <span aria-hidden="true">↓</span></a></nav>
+</div>
+<div class="workbench"><section class="view" aria-label="Oficina interactiva">
+<div class="live-board"><div id="screen" class="live-screen"><img id="still" width="1200" height="692" alt="Plano de la oficina"><noscript><img src="/office-assets/entry-office.webp" width="1200" height="692" alt="Plano de la oficina"></noscript></div>
+<div class="scene-foot"><span id="live-status" role="status"></span><button type="button" class="live-start" id="live-start" aria-controls="screen" data-act="mode3d" hidden></button><button type="button" class="live-off" id="view-toggle" data-act="mode2d" aria-controls="screen" hidden>Vista ligera</button></div></div>
+</section>
+<article class="docket" aria-labelledby="heading"><div class="folio"><span id="folio">CB–04</span><svg width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg></div>
+<div class="case-meta"><span id="step"></span><ol id="team-line" aria-label="Participantes del expediente"></ol></div><h2 tabindex="-1" id="heading">Un ingreso de 480 €</h2><p id="explain">Pulse recibe el justificante. Falta la referencia de la factura.</p><div id="body"></div>
+<noscript><p>Activa JavaScript para tomar decisiones. No hace falta 3D. Sin una referencia verificada ambas facturas seguirían abiertas; la nota de este ejemplo identifica únicamente FV-118.</p></noscript>
+</article></div>
+<section class="library" aria-labelledby="library-title"><div class="library-heading"><div><h2 id="library-title" tabindex="-1">Seis casos, una oficina</h2></div><p>Elige el problema. El equipo se reparte el trabajo.</p></div><div class="case-list"><button type="button" data-case-select="payment" aria-current="true"><span class="index">01</span><span>El cobro sin referencia<small>Cómo se asigna un cobro</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="stock" ><span class="index">02</span><span>¿Hay 12 piezas AX-12?<small>Stock y presupuesto</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="delivery" ><span class="index">03</span><span>Una entrega sin hueco<small>Propuesta y reserva</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="sales" ><span class="index">04</span><span>Una consulta, dos vendedores<small>Historial comercial</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="review"><span class="index">05</span><span>Una reseña por un retraso<small>Del comentario al borrador</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="report"><span class="index">06</span><span>¿Cuánto se ha conciliado?<small>Del extracto a los indicadores</small></span><i aria-hidden="true">↗</i></button></div></section>
+<footer><a class="desk-link" href="/#proyecto">¿Tienes un proceso parecido? Hablemos →</a><span>Sin envíos, reservas ni movimientos reales</span><span class="office-credits">Modelos 3D creados con ayuda de IA · <a href="/office-assets/credits.txt">Créditos y licencias</a></span></footer>
+</main><dialog id="inspection" aria-labelledby="inspection-title"><div class="dialog-wrap"><div class="folio"><span id="doc-id"></span><button type="button" data-act="close">Cerrar <span aria-hidden="true">×</span></button></div><h2 id="inspection-title"></h2><div id="record"></div></div></dialog><div class="sr" id="announcement" role="status" aria-atomic="true"></div>
+</body></html>
