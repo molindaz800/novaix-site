@@ -39,7 +39,10 @@ class EntryTests(unittest.TestCase):
         for home, route in [(ROOT, 'oficina.html'), (ROOT/'en', 'office.html')]:
             tags = Links(home/'index.html').tags
             idx = next(i for i, (t, a) in enumerate(tags) if a.get('class') == 'office-peek-link')
-            self.assertLess(idx, next(i for i, (t, _) in enumerate(tags) if t == 'h1'))
+            # The planet callout is a sibling after the main copy, inside the hero;
+            # keyboard users encounter the headline and main CTA before the preview.
+            self.assertGreater(idx, next(i for i, (t,a) in enumerate(tags) if a.get('class') == 'studio-principle'))
+            self.assertLess(idx, next(i for i, (t, _) in enumerate(tags) if t == 'main'))
             self.assertEqual(tags[idx][1]['href'], route+'#team')
             film, = [a for t, a in tags if t == 'video' and a.get('class') == 'office-peek-film']
             self.assertNotIn('src', film)
