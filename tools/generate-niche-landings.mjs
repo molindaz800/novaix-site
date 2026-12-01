@@ -7,6 +7,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const niches = [
   {
     slug: "transporte",
+    closeQuestion: "¿Cómo se entera tu equipo de una incidencia en ruta?",
+    closeAction: "Revisar mis avisos de transporte",
     name: "Transporte y logística",
     icon: "fa-truck-fast",
     image: "imagenes/landing-talleres-hero.webp",
@@ -35,6 +37,8 @@ const niches = [
   },
   {
     slug: "clinicas-dentales",
+    closeQuestion: "¿Qué ocurre con los planes de tratamiento pendientes?",
+    closeAction: "Revisar el seguimiento",
     name: "Clínicas dentales",
     icon: "fa-tooth",
     image: "imagenes/landing-clinicas-hero.webp",
@@ -63,6 +67,8 @@ const niches = [
   },
   {
     slug: "veterinarias",
+    closeQuestion: "¿Qué consultas de recepción necesitan pasar al equipo clínico?",
+    closeAction: "Hablar de mi recepción",
     name: "Clínicas veterinarias",
     icon: "fa-paw",
     image: "imagenes/landing-clinicas-detail.webp",
@@ -91,6 +97,8 @@ const niches = [
   },
   {
     slug: "asesorias-gestorias",
+    closeQuestion: "¿Qué documentación tienes que volver a pedir cada mes?",
+    closeAction: "Revisar la recogida de documentos",
     name: "Asesorías y gestorías",
     icon: "fa-folder-open",
     image: "imagenes/landing-negocios-hero.webp",
@@ -119,6 +127,8 @@ const niches = [
   },
   {
     slug: "academias",
+    closeQuestion: "¿Qué consultas se repiten antes de la matrícula?",
+    closeAction: "Hablar de mis matrículas",
     name: "Academias y formación",
     icon: "fa-graduation-cap",
     image: "imagenes/landing-gimnasios-detail.webp",
@@ -147,6 +157,8 @@ const niches = [
   },
   {
     slug: "reformas-servicios",
+    closeQuestion: "¿Qué falta entre la visita de obra y el presupuesto?",
+    closeAction: "Revisar mis presupuestos",
     name: "Reformas y servicios técnicos",
     icon: "fa-helmet-safety",
     image: "imagenes/landing-inmobiliarias-hero.webp",
@@ -246,7 +258,7 @@ function render(niche) {
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <link rel="stylesheet" href="ui-controls.css?v=20260928">
   <script src="ui-dialogs.js?v=20260928" defer></script>
-  <link rel="stylesheet" href="project-route.css?v=20260929">
+  <link rel="stylesheet" href="project-route.css?v=sector-close">
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -279,9 +291,7 @@ function render(niche) {
     <section class="section" id="sistema"><div class="container"><span class="section-kicker reveal">Sistema sectorial</span><h2 class="reveal">Automatizaciones diseñadas para el trabajo real de ${niche.name.toLowerCase()}</h2><p class="section-lead reveal">Empezamos por los procesos repetitivos y mantenemos las decisiones profesionales en tu equipo.</p><div class="grid-3">${features}</div></div></section>
     <section class="section section-alt" id="operativa"><div class="container split"><div class="reveal"><span class="section-kicker">Cómo funciona</span><h2>De la primera consulta a una siguiente acción clara</h2><p class="section-lead">Cada flujo se configura con límites, responsables y criterios de escalado.</p><div class="steps">${steps}</div></div><div class="image-stack reveal" role="img" aria-label="${niche.name}: automatización de atención y operaciones"><div class="floating-proof"><div><strong>Diagnóstico</strong><span>mapa del proceso actual</span></div><div><strong>Piloto</strong><span>un flujo medible</span></div><div><strong>Escala</strong><span>solo después de validar</span></div></div></div></div></section>
     <section class="section faq" id="preguntas"><div class="container"><span class="section-kicker reveal">Preguntas frecuentes</span><h2 class="reveal">Qué automatiza NOVAIX y dónde mantiene el control humano</h2>${faq}</div></section>
-    <section class="section business-index" aria-labelledby="business-index-title"><div class="container business-index-panel reveal"><div><span class="section-kicker">Otros sectores</span><h2 id="business-index-title">Explora automatizaciones para otros tipos de negocio</h2><p>Cada página adapta la solución al cliente, la agenda, los datos y las decisiones propias del sector.</p></div><a class="btn btn-secondary" href="landing-negocios.html"><i class="fa-solid fa-layer-group"></i>Ver todos los negocios</a></div></section>
-    <section class="cta-band"><div class="container"><div class="reveal"><h2>¿Qué proceso repetitivo frena hoy a tu equipo?</h2><p>Revisamos canales, volumen, herramientas y límites para proponerte un primer flujo viable.</p></div><button class="btn btn-primary reveal" type="button" data-calendly-open><i class="fa-regular fa-calendar-check"></i>Agendar diagnóstico</button></div></section>
-<section class="project-route" aria-label="Consulta sobre tu proyecto" data-i18n-attr-aria-label="atlas.text.072"><div class="container project-route-inner"><div><h2><span data-i18n="atlas.text.070">¿Lo aterrizamos en tu negocio?</span></h2><p><span data-i18n="atlas.text.071">Cuéntanos cómo trabajas y qué quieres mejorar. Definiremos contigo qué desarrollar, conectar o automatizar.</span></p></div><a class="project-route-link" href="index.html?sector=${niche.slug}#proyecto"><span data-i18n="atlas.text.001">Cuéntanos tu proyecto</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></section>
+    <section class="project-route" aria-labelledby="project-question"><div class="container project-route-inner"><div><h2 id="project-question">${niche.closeQuestion}</h2></div><div class="project-route-actions"><a class="project-route-link" href="index.html?sector=${niche.slug}#proyecto">${niche.closeAction} <span aria-hidden="true">→</span></a><a class="sector-back" href="landing-negocios.html">Ver otros sectores</a></div></div></section>
   </main>
   <footer><div class="container footer-inner"><p>© <span id="year"></span> NOVAIX. Automatización e IA para operaciones, ventas y atención.</p><p><a href="mailto:info@novaix.es">info@novaix.es</a> · <a href="/privacy/">Privacidad</a> · <a href="/terms/">Términos</a> · <a href="/data-deletion/">Eliminación de datos</a></p></div></footer>
   <div class="modal" id="calendly-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Agenda con NOVAIX"><div class="modal-frame"><button class="modal-close" type="button" aria-label="Cerrar agenda"><i class="fa-solid fa-xmark"></i></button><div class="calendly-inline-widget" data-url="https://calendly.com/novaix-assist/30min?primary_color=${niche.primary.slice(1)}&text_color=fbf8f2&background_color=0b0f12"></div></div></div>

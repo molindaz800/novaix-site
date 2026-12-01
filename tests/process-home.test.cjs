@@ -28,9 +28,10 @@ test('English enquiry state and message labels are adapted',()=>{
 test('the hybrid home explains process before showing technical demonstrations and scoped plans',()=>{
   for(const html of [es,en]) {
     assert.match(html,/id="ejemplo"/);assert.match(html,/id="proceso"/);assert.match(html,/id="planes"/);assert.match(html,/id="proyecto"/);
-    assert.match(html,/id="nx-stage"/);assert.match(html,/class="price-main"/);assert.match(html,/capacidades.html/);
-    assert.ok(html.indexOf('id="proceso"') < html.indexOf('id="nx-stage"'));
-    assert.match(html,/data-i18n="process.hybrid.opscontext"/);assert.match(html,/data-i18n="process.hybrid.planscope"/);
+    assert.doesNotMatch(html,/id="nx-stage"|src="(?:\.\.\/)?ops-media\.js/);
+    assert.ok(html.indexOf('id="ejemplo"') < html.indexOf('id="entry-title"'));
+    assert.match(html,/class="entry-cta" href="(?:oficina|office)\.html\?case=payment"/);
+    assert.match(html,/class="method-outline"/);
     assert.match(html,/data-i18n="process.walk.disclaimer"/);assert.match(html,/data-i18n="process.walk.human"/);assert.match(html,/data-i18n="process.walk.measure"/);
   }
 });
@@ -63,16 +64,16 @@ test('contact has limits and does not request budget or sensitive attachments',(
 });
 
 // Restored depth must remain directly discoverable, not only on another page.
-test('hybrid home retains full capabilities with unique destinations in ES and EN',()=>{
+test('hybrid home links to capability details and keeps legacy destinations in ES and EN',()=>{
  for(const html of [es,en]) {
   for(const id of ['soluciones','casos','sectores','beneficios','proceso','capacidades','servicios','integraciones','seguridad','ops-hub','planes','colaboracion','metricas','proyecto']) {
    assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
   }
-  assert.equal((html.match(/class="hybrid-service"/g)||[]).length,6);
-  const tools=html.match(/<ul class="hybrid-tool-list">[\s\S]*?<\/ul>/)[0];
-  assert.equal((tools.match(/<li>/g)||[]).length,11);
-  for(const price of ['299','499','999']) assert.ok(html.includes('>'+price+'€</strong>'));
+  assert.doesNotMatch(html,/class="hybrid-service"|class="plan-card"/);
+  for (const id of ['servicios','integraciones','seguridad','ops-hub','planes']) assert.ok(html.includes('href="capacidades.html#'+id+'"'));
+  const teaser = html.match(/<dl class="assistant-rates">([\s\S]*?)<\/dl>/)[1];
+  assert.deepEqual([...teaser.matchAll(/<strong>(\d+) €<\/strong>/g)].map(m=>m[1]),['299','499','999']);
   assert.doesNotMatch(html,/149€|249€|449€|oferta temporal|temporary offer|Despliegue ágil con integración/);
-  assert.match(html,/data-i18n="process.hybrid.controls"/);
+
  }
 });

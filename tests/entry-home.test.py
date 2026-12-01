@@ -30,8 +30,8 @@ class EntryTests(unittest.TestCase):
             for loc, route in [('es', es), ('en', en)]:
                 home = ROOT / ('en' if loc == 'en' else '.')
                 links = Links(home / 'index.html').tags
-                self.assertEqual([a.get('href') for t,a in links if t=='a' and a.get('class')=='entry-cta'], [route+'#team'])
-                self.assertEqual([a.get('href') for t,a in links if t=='a' and a.get('class')=='entry-team'], [route+'?case=payment'])
+                self.assertEqual([a.get('href') for t,a in links if t=='a' and a.get('class')=='entry-cta'], [route+'?case=payment'])
+                self.assertEqual([a.get('href') for t,a in links if t=='a' and a.get('class')=='entry-team'], [route+'#team'])
                 self.assertEqual([a.get('loading') for t,a in links if t=='img' and (a.get('src') or '').endswith('entry-office.webp')], ['lazy'])
                 self.assertFalse(any('scene.html' in (a.get('src') or a.get('href') or '') for _,a in links))
 

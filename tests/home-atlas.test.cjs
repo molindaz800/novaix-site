@@ -79,3 +79,22 @@ test('all sector routes retain a valid contact anchor in Spanish and English', (
   }
   for(const path of ['index.html','en/index.html']) {const s=fs.readFileSync(path,'utf8'); assert.ok(s.includes('id="proyecto"')); assert.ok(s.includes('home-atlas.js'));}
 });
+
+test('each sector has one distinct closing question and one primary project action per locale', () => {
+  for (const prefix of ['', 'en/']) {
+    const pages = fs.readdirSync('.').filter(name => /^landing-.*\.html$/.test(name));
+    const questions = new Set();
+    for (const name of pages) {
+      const html = fs.readFileSync(prefix+name, 'utf8');
+      const [closing] = html.match(/<section class="project-route"[^>]*>[\s\S]*?<\/section>/g) ?? [];
+      assert.ok(closing, name);
+      assert.equal((html.match(/class="project-route-link"/g) ?? []).length, 1, name);
+      assert.doesNotMatch(html, /<section class="(?:cta-band|section business-index)"/);
+      questions.add(closing.match(/<h2 id="project-question">([^<]+)<\/h2>/)[1]);
+      if (name !== 'landing-negocios.html') {
+        assert.ok(closing.indexOf('class="sector-back"') > closing.indexOf('class="project-route-link"'), name);
+      }
+    }
+    assert.equal(questions.size, pages.length);
+  }
+});
