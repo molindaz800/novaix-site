@@ -35,6 +35,21 @@ class EntryTests(unittest.TestCase):
                 self.assertEqual([a.get('loading') for t,a in links if t=='img' and (a.get('src') or '').endswith('entry-office.webp')], ['lazy'])
                 self.assertFalse(any('scene.html' in (a.get('src') or a.get('href') or '') for _,a in links))
 
+    def test_hero_preview_links_to_the_whole_office_without_preloading_motion(self):
+        for home, route in [(ROOT, 'oficina.html'), (ROOT/'en', 'office.html')]:
+            tags = Links(home/'index.html').tags
+            idx = next(i for i, (t, a) in enumerate(tags) if a.get('class') == 'office-peek-link')
+            self.assertLess(idx, next(i for i, (t, _) in enumerate(tags) if t == 'h1'))
+            self.assertEqual(tags[idx][1]['href'], route+'#team')
+            film, = [a for t, a in tags if t == 'video' and a.get('class') == 'office-peek-film']
+            self.assertNotIn('src', film)
+            self.assertEqual(film.get('preload'), 'none')
+            self.assertTrue({'muted','loop','playsinline'}.issubset(film))
+            self.assertTrue((home/film['poster']).is_file())
+            for key in ('data-clip', 'data-alt-clip'):
+                self.assertLess((ROOT/film[key].lstrip('/')).stat().st_size, 160_000)
+            self.assertTrue(any(t=='button' and a.get('class')=='office-peek-motion' and a.get('aria-label') for t,a in tags))
+
     def test_sitemap_has_reciprocal_pairs_exactly_once(self):
         root = ElementTree.parse(ROOT / 'sitemap.xml')
         ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9', 'x':'http://www.w3.org/1999/xhtml'}
