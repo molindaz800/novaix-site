@@ -28,6 +28,8 @@ PAGES = [
     "landing-transporte.html",
     "landing-veterinarias.html",
 ]
+# Hand-authored bilingual exhibits: include in routing and sitemap, but never regenerate their HTML.
+PAIRED_ROUTES = {"oficina.html": "office.html"}
 TRANSLATABLE_ATTRS = {
     "aria-label",
     "aria-roledescription",
@@ -82,6 +84,7 @@ def parse_i18n_entries() -> dict[str, str]:
             entries[key] = en
 
     entries.update(json.loads((ROOT / "translations/niche-en.json").read_text(encoding="utf-8")))
+    entries.update(json.loads((ROOT / "translations/entry-en.json").read_text(encoding="utf-8")))
     return entries
 
 
@@ -147,7 +150,7 @@ def rewrite_url_for_en(value: str) -> str:
     if base in ("", "index.html"):
         return f"./{query}{hash_part}"
     if base.endswith(".html"):
-        return f"{base}{query}{hash_part}"
+        return f"{PAIRED_ROUTES.get(base, base)}{query}{hash_part}"
     if base.startswith("../"):
         return value
     return f"../{base}{query}{hash_part}"
@@ -181,7 +184,7 @@ def es_url(page: str) -> str:
 
 
 def en_url(page: str) -> str:
-    slug = page_slug(page)
+    slug = PAIRED_ROUTES.get(page, page_slug(page))
     return f"{BASE_URL}/en/{slug}"
 
 
@@ -390,7 +393,8 @@ def generate_sitemap() -> None:
     # Omit lastmod rather than inventing a timestamp each time this build runs.
     path = ROOT / "sitemap.xml"
     existing = path.read_text(encoding="utf-8") if path.exists() else ""
-    generated_urls = {fn(page) for fn in (es_url, en_url) for page in PAGES}
+    sitemap_pages = [*PAGES, *PAIRED_ROUTES]
+    generated_urls = {fn(page) for fn in (es_url, en_url) for page in sitemap_pages}
     preserved = []
     for block in re.findall(r"  <url>[\s\S]*?</url>", existing):
         loc = re.search(r"<loc>(.*?)</loc>", block)
@@ -400,7 +404,7 @@ def generate_sitemap() -> None:
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
             '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for url_fn in (es_url, en_url):
-        for page in PAGES:
+        for page in sitemap_pages:
             rows.extend(["  <url>", f"    <loc>{url_fn(page)}</loc>",
                 f'    <xhtml:link rel="alternate" hreflang="es" href="{es_url(page)}" />',
                 f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url(page)}" />',

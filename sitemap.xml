@@ -104,6 +104,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://novaix.es/landing-veterinarias.html" />
   </url>
   <url>
+    <loc>https://novaix.es/oficina.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://novaix.es/oficina.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://novaix.es/en/office.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novaix.es/oficina.html" />
+  </url>
+  <url>
     <loc>https://novaix.es/en/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://novaix.es/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://novaix.es/en/" />
@@ -204,6 +210,12 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://novaix.es/landing-veterinarias.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://novaix.es/en/landing-veterinarias.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://novaix.es/landing-veterinarias.html" />
+  </url>
+  <url>
+    <loc>https://novaix.es/en/office.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://novaix.es/oficina.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://novaix.es/en/office.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novaix.es/oficina.html" />
   </url>
   <url>
     <loc>https://novaix.es/privacy/</loc>

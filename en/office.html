@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#071119">
+<title>The case office · NOVAIX Ops Hub</title><meta name="description" content="Follow a simulated case from start to finish. Inspect the evidence and decide what the NOVAIX office can change."><link rel="canonical" href="https://novaix.es/en/office.html">
+<link rel="alternate" hreflang="es" href="https://novaix.es/oficina.html"><link rel="alternate" hreflang="en" href="https://novaix.es/en/office.html"><link rel="alternate" hreflang="x-default" href="https://novaix.es/oficina.html">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/office-assets/cases.css"><script defer src="/office-assets/office-home.js"></script><script defer src="/office-assets/cases.js"></script></head>
+<body data-case="payment" data-stage="start">
+<a class="skip" href="#main">Skip to the case file</a>
+<header><div class="wrap bar"><a href="/en/" class="brand"><img src="/imagenes/texto.webp" width="146" height="27" alt="NOVAIX"></a><span class="slash" aria-hidden="true">/</span><span>Ops Hub</span><div class="grow"></div><a id="language" href="/oficina.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<div class="live-head" id="team">
+  <div><h1 id="caseName" tabindex="-1">The live office</h1>
+    <p class="live-intro">Select a robot to follow it and read its task. The others keep working.</p>
+  </div>
+  <nav class="office-links" aria-label="Office view"><a id="whole-office-link" href="#team" hidden>Office only</a><a id="live-case-link" href="#library-title">Explore the six cases <span aria-hidden="true">↓</span></a></nav>
+</div>
+<div class="workbench"><section class="view" aria-label="Interactive office">
+<div class="live-board"><div id="screen" class="live-screen"><img id="still" width="1200" height="692" alt="Office floor plan"><noscript><img src="/office-assets/entry-office.webp" width="1200" height="692" alt="Office floor plan"></noscript></div>
+<div class="scene-foot"><span id="live-status" role="status"></span><button type="button" class="live-start" id="live-start" aria-controls="screen" data-act="mode3d" hidden></button><button type="button" class="live-off" id="view-toggle" data-act="mode2d" aria-controls="screen" hidden>Lightweight view</button></div></div>
+</section>
+<article class="docket" aria-labelledby="heading"><div class="folio"><span id="folio">CB–04</span><svg width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg></div>
+<div class="case-meta"><span id="step"></span><ol id="team-line" aria-label="Case participants"></ol></div><h2 tabindex="-1" id="heading">A €480 payment</h2><p id="explain">Pulse receives the payment slip. The invoice reference is missing.</p><div id="body"></div>
+<noscript><p>Enable JavaScript to make decisions. 3D is not required. Without a verified reference both invoices remain open; the example note identifies only FV-118.</p></noscript>
+</article></div>
+<section class="library" aria-labelledby="library-title"><div class="library-heading"><div><h2 id="library-title" tabindex="-1">Six cases, one office</h2></div><p>Choose the problem. The team takes it from there.</p></div><div class="case-list"><button type="button" data-case-select="payment" aria-current="true"><span class="index">01</span><span>The payment with no reference<small>Reconciling a payment</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="stock" ><span class="index">02</span><span>Are 12 AX-12 parts in stock?<small>Stock and quotes</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="delivery" ><span class="index">03</span><span>A delivery with no slot<small>Offer versus booking</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="sales" ><span class="index">04</span><span>One request, two sales reps<small>Sales history</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="review"><span class="index">05</span><span>A review about a late delivery<small>From feedback to a draft reply</small></span><i aria-hidden="true">↗</i></button><button type="button" data-case-select="report"><span class="index">06</span><span>How much has been reconciled?<small>From statement to figures</small></span><i aria-hidden="true">↗</i></button></div></section>
+<footer><a class="desk-link" href="/en/#proyecto">Have a similar process? Let’s talk →</a><span>No real messages, bookings or payments</span><span class="office-credits">3D models made with AI assistance · <a href="/office-assets/credits.txt">Credits and licenses</a></span></footer>
+</main><dialog id="inspection" aria-labelledby="inspection-title"><div class="dialog-wrap"><div class="folio"><span id="doc-id"></span><button type="button" data-act="close">Close <span aria-hidden="true">×</span></button></div><h2 id="inspection-title"></h2><div id="record"></div></div></dialog><div class="sr" id="announcement" role="status" aria-atomic="true"></div>
+</body></html>
