@@ -39,19 +39,16 @@ class EntryTests(unittest.TestCase):
         for home, route in [(ROOT, 'oficina.html'), (ROOT/'en', 'office.html')]:
             tags = Links(home/'index.html').tags
             idx = next(i for i, (t, a) in enumerate(tags) if a.get('class') == 'office-peek-link')
-            # The planet callout is a sibling after the main copy, inside the hero;
-            # keyboard users encounter the headline and main CTA before the preview.
-            self.assertGreater(idx, next(i for i, (t,a) in enumerate(tags) if a.get('class') == 'studio-principle'))
-            self.assertLess(idx, next(i for i, (t, _) in enumerate(tags) if t == 'main'))
+            hero_actions = next(i for i, (_, a) in enumerate(tags) if a.get('class') == 'hero-actions')
+            principle = next(i for i, (_, a) in enumerate(tags) if a.get('class') == 'studio-principle')
+            self.assertLess(hero_actions, idx)
+            self.assertLess(idx, principle)
             self.assertEqual(tags[idx][1]['href'], route+'#team')
-            film, = [a for t, a in tags if t == 'video' and a.get('class') == 'office-peek-film']
-            self.assertNotIn('src', film)
-            self.assertEqual(film.get('preload'), 'none')
-            self.assertTrue({'muted','loop','playsinline'}.issubset(film))
-            self.assertTrue((home/film['poster']).is_file())
-            for key in ('data-clip', 'data-alt-clip'):
-                self.assertLess((ROOT/film[key].lstrip('/')).stat().st_size, 160_000)
-            self.assertTrue(any(t=='button' and a.get('class')=='office-peek-motion' and a.get('aria-label') for t,a in tags))
+            tag, image = tags[idx+1]
+            self.assertEqual(tag, 'img')
+            self.assertEqual(image['class'], 'office-peek-film')
+            self.assertEqual((home/image['src']).resolve(), ROOT/'office-assets/cases-ledger.webp')
+            self.assertFalse(any('office-peek.js' in a.get('src', '') for _,a in tags))
 
     def test_sitemap_has_reciprocal_pairs_exactly_once(self):
         root = ElementTree.parse(ROOT / 'sitemap.xml')

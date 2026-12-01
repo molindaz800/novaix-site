@@ -41,14 +41,8 @@ test('ES and EN use one shared scene and no old canvas, hero video or replacemen
   assert.equal((hero.match(/class="earth-track"/g)||[]).length,5);
   assert.equal((hero.match(/class="earth-signal"/g)||[]).length,5);
   assert.match(hero,/data-earth-art aria-hidden="true"/);
-  // Keep the Earth background static. The only video permitted in the hero is the small, optional office link.
-  const art=hero.slice(0,hero.indexOf('class="earth-copy-shell"'));
-  assert.doesNotMatch(art,/<video|<canvas/);
-  const films=hero.match(/<video\b[^>]*>/g)||[];
-  assert.equal(films.length,1);assert.match(films[0],/class="office-peek-film"/);
-  assert.match(hero,/<a class="office-peek-link"[^>]+>\s*<video class="office-peek-film"/);
-  assert.doesNotMatch(films[0],/\s(?:autoplay|src)=?/);
-  assert.doesNotMatch(hero,/<canvas|studio-wordmark|studio-identity/);
+  assert.doesNotMatch(hero,/<video|<canvas|studio-wordmark|studio-identity/);
+  assert.match(hero,/<a class="office-peek-link"[^>]+>\s*<img class="office-peek-film"[^>]+cases-ledger\.webp/);
   assert.doesNotMatch(s,/src="planet-space.js/);
   assert.match(s,/earth-connections.js/);assert.match(s,/home-earth.css/);
   assert.match(s,/imagenes\/texto.webp/);

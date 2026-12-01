@@ -23,29 +23,24 @@
 .entry-team small{font-size:.875rem;color:#acc6d0;font-weight:450;margin-top:.18rem}
 .entry-team:focus-visible{outline:2px solid #6bddfa;outline-offset:3px}
 
-/* Anchor the little office to the planet, never the viewport. The Earth and its
-   routes are an independent decorative layer; both controls stay above it. */
-.office-peek {
-  position:absolute;z-index:2;inset-inline-end:clamp(1.75rem,4vw,5rem);
-  inset-block-end:clamp(.85rem,1.45vw,1.65rem);width:clamp(11.25rem,15.7vw,14.25rem);
-  border-radius:7px;background:linear-gradient(0deg,#050d15 0%,#050d15e8 25%,transparent 66%);
+/* One link in reading order after the hero actions. Desktop uses the copy
+   shell's right edge; phones keep the invitation in the text flow. */
+.office-peek-link {
+  position:absolute;z-index:2;inset-inline-end:0;inset-block-end:38px;
+  box-sizing:border-box;width:264px;max-width:100%;display:block;
+  border:1px solid #425563;border-radius:8px;background:#08131c;color:#ecf4f6;
+  text-decoration:none;text-align:start;
 }
-.office-peek-link {display:grid;gap:.45rem;color:#ecf4f6;text-decoration:none}
-.office-peek-film {display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:2/1;background:#0a1a26;border:1px solid #536e79;border-radius:6px;object-fit:cover;pointer-events:none}
-.office-peek-copy {display:grid;align-content:center;gap:.18rem;min-height:44px;padding-inline:.1rem 2.85rem;text-align:start}
-.office-peek-copy strong {font:600 clamp(.85rem,.95vw,.98rem)/1.25 'Instrument Sans',sans-serif;letter-spacing:-.01em}
-.office-peek-action {display:inline-flex;align-items:center;gap:.38em;color:#9be2f0;font:500 .78rem/1.35 Inter,sans-serif}
-.office-peek-link:is(:hover,:focus-visible) .office-peek-film {border-color:#9be2f0}
-.office-peek-link:is(:hover,:focus-visible) .office-peek-action span:first-child {text-decoration:underline;text-underline-offset:.2em}
-.office-peek-motion {position:absolute;inset-inline-end:0;inset-block-end:0;border:0;background:transparent;color:#aec4d0;display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer;padding:0}
-.office-peek-motion svg {box-sizing:content-box;padding:5px;border:1px solid #526b76;border-radius:50%}
-.office-peek-motion[hidden],.office-peek-motion .peek-pause,.office-peek-motion[data-playing="yes"] .peek-play {display:none}
-.office-peek-motion[data-playing="yes"] .peek-pause {display:block}
-.office-peek-motion:is(:hover,:focus-visible) {color:white}
-@media(max-width:760px) {
-  /* Phones stack the illustration after the copy. Reuse its dark lower edge
-     and keep the island in flow for long translations and text scaling. */
-  .office-peek {order:2;position:relative;inset:auto;align-self:flex-end;width:clamp(10.5rem,47vw,12.25rem);max-width:88%;margin:-3.75rem 6% 1rem 0}
-  .office-peek-copy strong {font-size:.875rem}
-  .office-peek-action {font-size:.75rem}
+.office-peek-film {display:block;width:100%;height:auto;aspect-ratio:2.55;object-fit:cover;object-position:center 55%;border-radius:7px 7px 0 0;}
+.office-peek-copy {box-sizing:border-box;display:grid;align-content:center;gap:3px;min-height:44px;padding:10px 14px;}
+.office-peek-copy strong {font:550 1.04rem/1.2 'Instrument Sans',sans-serif;letter-spacing:-.01em;}
+.office-peek-action {display:inline-flex;align-items:center;gap:.38em;color:#9edff0;font:500 .88rem/1.35 Inter,sans-serif;}
+.office-peek-link:is(:hover,:focus-visible) {border-color:#9edff0;}
+.office-peek-link:is(:hover,:focus-visible) .office-peek-action {text-decoration:underline;text-underline-offset:.2em;}
+@media(min-width:761px){.home-process .earth-copy-shell {min-height:inherit;}}
+@media(min-width:761px) and (max-width:999px){.office-peek-link {width:210px;inset-block-end:22px;}}
+@media(max-width:760px){
+  .office-peek-link {position:static;width:min(100%,360px);margin:16px 0 0;display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;}
+  .office-peek-film {width:94px;height:68px;object-position:center 56%;border-radius:7px 0 0 7px;}
+  .office-peek-copy {padding:7px 12px;}
 }
