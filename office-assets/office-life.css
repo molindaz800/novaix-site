@@ -1,0 +1,38 @@
+/* Camera controls belong to the embedded scene, including its expanded view. */
+#officeTools #officeVisit {
+  flex: none;
+  min-height: 44px;
+  padding-inline: 16px;
+  color: #03141d;
+  background: #79d8ff;
+  border-color: #79d8ff;
+  font: 650 14px/1.2 system-ui, sans-serif;
+}
+#officeTools #officeVisit:hover { background: #d8f6ff; }
+#officeTools #officeVisit[aria-pressed=true] {
+  background: #ffe1bc;
+  border-color: #ffe1bc;
+}
+#officeTools #sceneName { font-size: 12px; }
+#officeTools #meetWho, #liveLabelTask { font-size: 14px; }
+#officeShot {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  bottom: 14px;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #f1f7fc;
+  background: #07151f;
+  font: 600 15px/1.3 system-ui, sans-serif;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  #officeTools #officeVisit { padding-inline: 6px; }
+  #officeShot { left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 8px 10px; font-size: 14px; }
+}
+@media (max-width: 345px) {
+  html.office-live-entry #officeTools { flex-wrap: wrap; justify-content: center; }
+  html.office-live-entry #officeTools #meetWho { flex: 1 0 calc(100% - 132px); max-width: none; }
+}

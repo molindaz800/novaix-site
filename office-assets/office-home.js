@@ -31,7 +31,7 @@
     poster.hidden = ready; start.hidden = !!frame || unavailable; off.hidden = !ready;
     start.textContent = problem ? t('Volver a intentar','Try again') : media.matches ? t('Abrir la oficina en pausa','Open the paused office') : t('Abrir la oficina en 3D','Open the 3D office');
     status.textContent = problem || (pending ? t('Abriendo las dos plantas…','Opening both floors…') : ready ?
-      t('Oficina completa · selecciona un robot para seguirlo.','Whole office · select a robot to follow it.') :
+      t('Arrastra el plano para girarlo. Usa + y − para ajustar el zoom.','Drag the map to rotate it. Use + and − to zoom.') :
       media.matches ? t('Movimiento reducido · la oficina se abre en pausa.','Reduced motion · the office opens paused.') :
       t('Vista ligera · el 3D es opcional.','Lightweight view · 3D is optional.'));
     screen.dataset.live=String(ready);screen.setAttribute('aria-busy',String(pending));document.body.classList.toggle('office-running',ready);
