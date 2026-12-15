@@ -25,7 +25,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+  <script src="privacy-frames.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style>
@@ -1481,8 +1481,6 @@
     const cookieBanner = document.getElementById('cookie-banner');
     const cookieAccept = document.getElementById('cookie-accept');
     const cookieDecline = document.getElementById('cookie-decline');
-    const CALENDLY_SRC = 'https://assets.calendly.com/assets/external/widget.js';
-    let calendlyLoaded = false;
 
     year.textContent = new Date().getFullYear();
 
@@ -1535,14 +1533,7 @@
     navHoverZone?.addEventListener('mouseenter', revealNav);
     nav?.addEventListener('mouseenter', revealNav);
 
-    function loadCalendly() {
-      if (calendlyLoaded) return;
-      const script = document.createElement('script');
-      script.src = CALENDLY_SRC;
-      script.async = true;
-      document.body.appendChild(script);
-      calendlyLoaded = true;
-    }
+    function loadCalendly() { window.NovaixFrames.calendar(); }
 
     function openModal() {
       modal.classList.add('open');

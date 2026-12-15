@@ -4,7 +4,6 @@
   const modal = document.getElementById("calendly-modal");
   const cookieBanner = document.getElementById("cookie-banner");
   const cookieKey = "novaix_sector_cookie_notice";
-  let calendlyLoaded = false;
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -24,14 +23,7 @@
     });
   });
 
-  function loadCalendly() {
-    if (calendlyLoaded) return;
-    const script = document.createElement("script");
-    script.src = "https://assets.calendly.com/assets/external/widget.js";
-    script.async = true;
-    document.body.appendChild(script);
-    calendlyLoaded = true;
-  }
+  function loadCalendly() { window.NovaixFrames.calendar(); }
 
   function openModal() {
     modal?.classList.add("open");

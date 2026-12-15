@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Analytics</title>
+</head><body><script>
+(() => {
+  if (self === top || window.origin !== 'null') return;
+  const campaign = location.hash === '#campaign';
+  const inject = url => {
+    const script = document.createElement('script');
+    script.src = url;
+    script.async = true;
+    document.head.appendChild(script);
+  };
+  window.dataLayer = [{ 'gtm.start': Date.now(), event: 'gtm.js' }];
+  if (campaign) window.dataLayer.push({ event: 'novaix_landing_view', page_type: 'facebook_landing' });
+  inject('https://www.googletagmanager.com/gtm.js?id=GTM-M9PJJC95');
+  if (campaign) {
+    const pixel = window.fbq = function () {
+      if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+      else pixel.queue.push(arguments);
+    };
+    pixel.queue = [];
+    pixel.push = pixel;
+    pixel.loaded = true;
+    pixel.version = '2.0';
+    window._fbq = pixel;
+    pixel('init', '1661700948198763');
+    pixel('track', 'PageView');
+    inject('https://connect.facebook.net/en_US/fbevents.js');
+  }
+  addEventListener('message', event => {
+    if (event.source !== parent || event.data !== 'schedule') return;
+    window.dataLayer.push({ event: campaign ? 'novaix_landing_calendly_open' : 'schedule_cta_click' });
+    if (campaign) window.fbq('track', 'Lead', { content_name: 'Agendar diagnóstico' });
+  });
+})();
+</script></body></html>
