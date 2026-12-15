@@ -250,7 +250,7 @@ function render(niche) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+  <script src="privacy-frames.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="landing-sector.css">
@@ -299,7 +299,7 @@ function render(niche) {
   <script src="landing-language.js"></script>
   <script src="i18n.js?v=20260929-atlas"></script>
   <script src="landing-common.js"></script>
-  <script src="landing-niche.js"></script>
+  <script src="landing-niche.js?v=20261215"></script>
 </body>
 </html>
 `;

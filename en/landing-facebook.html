@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+  <script src="../privacy-frames.js"></script>
   <style>
     :root {
       --bg: #05080f;
@@ -1135,13 +1135,7 @@
   <script src="../landing-common.js?v=20260801-1"></script>
   <script>
     const CALENDLY_BASE_URL = 'https://calendly.com/novaix-assist/30min';
-    const CALENDLY_SCRIPT_SRC = 'https://assets.calendly.com/assets/external/widget.js';
     const CONSENT_KEY = 'novaix_landing_consent';
-    const GTM_ID = 'GTM-M9PJJC95';
-    const META_PIXEL_ID = '1661700948198763';
-    let calendlyLoaded = false;
-    let gtmLoaded = false;
-    let metaPixelLoaded = false;
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'novaix_landing_view', page_type: 'facebook_landing' });
@@ -1165,59 +1159,10 @@
       });
     }
 
-    function loadCalendlyScript() {
-      if (calendlyLoaded) return;
-      const script = document.createElement('script');
-      script.src = CALENDLY_SCRIPT_SRC;
-      script.async = true;
-      document.head.appendChild(script);
-      calendlyLoaded = true;
-    }
-
-    function loadGtmScript() {
-      if (gtmLoaded) return;
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-      document.head.appendChild(script);
-      gtmLoaded = true;
-    }
-
-    function loadMetaPixel() {
-      if (metaPixelLoaded) return;
-      !function(f,b,e,v,n,t,s) {
-        if (f.fbq) return;
-        n = f.fbq = function() {
-          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = true;
-        n.versión = '2.0';
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = true;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', META_PIXEL_ID);
-      metaPixelLoaded = true;
-    }
-
-    function trackMetaPixel(eventName, params) {
-      if (!metaPixelLoaded || typeof fbq !== 'function') return;
-      fbq('track', eventName, params || {});
-    }
-
     function setConsent(value) {
       localStorage.setItem(CONSENT_KEY, value);
       if (value === 'accepted') {
-        loadCalendlyScript();
-        loadGtmScript();
-        loadMetaPixel();
-        trackMetaPixel('PageView');
+        window.NovaixFrames.analytics(true);
       }
     }
 
@@ -1238,9 +1183,9 @@
     function openCalendly() {
       setCalendlyUrl();
       window.dataLayer.push({ event: 'novaix_landing_calendly_open' });
-      trackMetaPixel('Lead', { content_name: 'Agendar diagnóstico' });
+      window.NovaixFrames.lead();
       openModal(document.getElementById('calendly-modal'));
-      loadCalendlyScript();
+      window.NovaixFrames.calendar();
     }
 
     function openLegal(event) {
@@ -1253,10 +1198,7 @@
     const existingConsent = localStorage.getItem(CONSENT_KEY);
     const cookieBanner = document.getElementById('cookie-banner');
     if (existingConsent === 'accepted') {
-      loadCalendlyScript();
-      loadGtmScript();
-      loadMetaPixel();
-      trackMetaPixel('PageView');
+      window.NovaixFrames.analytics(true);
     } else if (!existingConsent) {
       cookieBanner?.classList.add('show');
       document.body.classList.add('has-cookie-banner');

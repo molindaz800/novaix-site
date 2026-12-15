@@ -363,6 +363,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
         event: 'schedule_cta_click',
         cta_text: e?.currentTarget?.innerText?.trim() || 'Agendar cita'
       });
+      window.NovaixFrames.lead();
       loadCalendlyScript();
       calModal?.classList.add('open');
       calModal?.setAttribute('aria-hidden', 'false');
